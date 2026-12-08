@@ -252,6 +252,10 @@ def whatsapp_webhook():
                         send_whatsapp_message(from_num, f"You clicked {btn_id} - Demo menu coming next!")
                     return "ok", 200
                 text = msg_obj.get("text", {}).get("body", "")
+                # === HI -> SHOW 3 BUTTONS ===
+                if text and text.strip().lower() in ["hi", "hello", "hey", "menu"]:
+                    send_welcome_buttons(from_num)
+                    return "ok", 200
                 reply = get_bot_reply(text)
                 send_whatsapp_message(from_num, reply)
                 # NEW: If user taps 1,2,3,5 - send pictures after text
