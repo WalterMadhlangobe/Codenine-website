@@ -11,6 +11,54 @@ PHONE_NUMBER_ID = os.getenv("PHONE_NUMBER_ID")
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 VERIFY_TOKEN = os.getenv("VERIFY_TOKEN", "codenine123")
 
+# ===== 3 BUTTONS - VIEW MENU / DEMO SHOP / ABOUT =====
+
+def send_welcome_buttons(to):
+    url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
+    headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
+    payload = {
+        "messaging_product": "whatsapp",
+        "to": to,
+        "type": "interactive",
+        "interactive": {
+            "type": "button",
+            "body": {"text": "👋 Welcome to CodeNiNE!\nBuilt to Complete / Style\n\nWhat do you need?"},
+            "action": {
+                "buttons": [
+                    {"type": "reply", "reply": {"id": "VIEW_MENU", "title": "View Menu"}},
+                    {"type": "reply", "reply": {"id": "DEMO_SHOP", "title": "Demo Shop"}},
+                    {"type": "reply", "reply": {"id": "ABOUT", "title": "About"}}
+                ]
+            }
+        }
+    }
+    requests.post(url, headers=headers, json=payload)
+
+def send_demo_shop(to):
+    url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
+    headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
+    payload = {
+        "messaging_product": "whatsapp",
+        "to": to,
+        "type": "interactive",
+        "interactive": {
+            "type": "list",
+            "body": {"text": "🛒 Welcome to Demo Shop - Wally Orders!\nTry it like a real customer.\n\nPick a category:"},
+            "action": {
+                "button": "Shop Now",
+                "sections": [{
+                    "title": "Demo Shop",
+                    "rows": [
+                        {"id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese"},
+                        {"id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo"},
+                        {"id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water"},
+                        {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}
+                    ]
+                }]
+            }
+        }
+    }
+    requests.post(url, headers=headers, json=payload)
 # ================= MENU =================
 # NEW MENU - Added Wally Orders as 5
 MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style
@@ -179,6 +227,30 @@ def whatsapp_webhook():
             if "messages" in entry:
                 msg_obj = entry["messages"][0]
                 from_num = msg_obj["from"]
+                # === BUTTON CLICKS - PASTE HERE ===
+                if msg_obj.get("type") == "interactive":
+                    interactive = msg_obj["interactive"]
+                    if "button_reply" in interactive:
+                        btn_id = interactive["button_reply"]["id"]
+                    else:
+                        btn_id = interactive["list_reply"]["id"]
+
+                    if btn_id == "VIEW_MENU":
+                        send_menu_list(from_num)
+                    elif btn_id == "DEMO_SHOP":
+                        send_demo_shop(from_num)
+                    elif btn_id == "ABOUT":
+                        send_whatsapp_message(from_num,
+                                              "✨ About CodeNiNE\nWe build websites, bots, e-commerce & trading bots.\nBuilt to Complete / Style.\n\nTap View Menu to see packages.")
+                        send_welcome_buttons(from_num)
+                    elif btn_id.startswith("MENU_"):
+                        num = btn_id.replace("MENU_", "")
+                        send_whatsapp_message(from_num, MENU.get(num, "Package not found"))
+                        if num in ["1", "2", "3", "5"]:
+                            send_package_carousel(from_num, num)
+                    elif btn_id.startswith("DEMO_"):
+                        send_whatsapp_message(from_num, f"You clicked {btn_id} - Demo menu coming next!")
+                    return "ok", 200
                 text = msg_obj.get("text", {}).get("body", "")
                 reply = get_bot_reply(text)
                 send_whatsapp_message(from_num, reply)
