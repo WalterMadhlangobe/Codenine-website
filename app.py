@@ -10,9 +10,9 @@ WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN")
 PHONE_NUMBER_ID = os.getenv("PHONE_NUMBER_ID")
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 VERIFY_TOKEN = os.getenv("VERIFY_TOKEN", "codenine123")
+OWNER_NUMBER = "27691077549"  # <-- Walter, you get all orders here. Change if needed.
 
-# ================= PICTURES - CHANGE THESE LINKS TO YOUR OWN LATER =================
-# These are real photos so every menu shows a picture, not just text
+# ================= PICTURES =================
 DEMO_ITEMS = {
     "DEMO_BURGERS": [
         {"image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", "caption": "🍔 *Beef Burger - R85*\nJuicy beef, cheese, chips\n\nReply: ADD BEEF"},
@@ -32,10 +32,11 @@ DEMO_ITEMS = {
         {"image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800", "caption": "🍰 *Malva Pudding - R50*\nWith custard\n\nReply: ADD MALVA"},
     ],
 }
-# Simple cart in memory - for demo
 CARTS = {}
+PENDING_ORDERS = {}  # from_num -> {"items": [], "payment": "?"}
+OWNER_NUMBER_CONST = OWNER_NUMBER
 
-# ===== 3 BUTTONS - VIEW MENU / DEMO SHOP / ABOUT =====
+# ===== 3 BUTTONS =====
 def send_welcome_buttons(to):
     url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
@@ -77,7 +78,6 @@ def send_demo_shop(to):
                 {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}]}]}}}
     requests.post(url, headers=headers, json=payload)
 
-# ================= MENU =================
 MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style
 1️⃣ Website Packages
 2️⃣ Bot Packages
@@ -88,22 +88,21 @@ MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style
 7️⃣ Full CodeNiNE Catalog
 Reply with number (1-7) or type MENU"""
 
-# ================= PACKAGES WITH PICTURES =================
 PACKAGES = {
     "1": [
-        {"image": "https://codenine.dev/images/website-basic.jpg", "caption": "🌐 *Basic Website - R1,500*\n1-page website + WhatsApp button + Gallery\n\nTap to order: Reply ORDER 1A"},
-        {"image": "https://codenine.dev/images/website-standard.jpg", "caption": "🌐 *Standard Website - R2,500* ⭐ MOST POPULAR\nE-commerce + Cart + Pay + 5 pages\n\nTap to order: Reply ORDER 1B"},
-        {"image": "https://codenine.dev/images/website-fleet.jpg", "caption": "🌐 *Fleet Website - R6,500*\nFull company site + Fleet management\n\nTap to order: Reply ORDER 1C"},
+        {"image": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800", "caption": "🌐 *Basic Website - R1,500*\n1-page website + WhatsApp button + Gallery\n\nTap to order: Reply ORDER 1A"},
+        {"image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800", "caption": "🌐 *Standard Website - R2,500* ⭐ MOST POPULAR\nE-commerce + Cart + Pay + 5 pages\n\nTap to order: Reply ORDER 1B"},
+        {"image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800", "caption": "🌐 *Fleet Website - R6,500*\nFull company site + Fleet management\n\nTap to order: Reply ORDER 1C"},
     ],
     "2": [
-        {"image": "https://codenine.dev/images/bot-starter.jpg", "caption": "🤖 *Auto Reply Bot - R1,500*\nAnswers customers 24/7 on WhatsApp\n\nReply ORDER 2A"},
-        {"image": "https://codenine.dev/images/bot-ai.jpg", "caption": "🤖 *AI Business Bot - R2,800* ⭐ MOST POPULAR\nSmart AI, menu, catalogue, orders\n\nReply ORDER 2B"},
-        {"image": "https://codenine.dev/images/bot-pro.jpg", "caption": "🤖 *Pro Bot - R5,000*\nTrading Bot / Advanced automation\n\nReply ORDER 2C"},
+        {"image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800", "caption": "🤖 *Auto Reply Bot - R1,500*\nAnswers customers 24/7 on WhatsApp\n\nReply ORDER 2A"},
+        {"image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800", "caption": "🤖 *AI Business Bot - R2,800* ⭐ MOST POPULAR\nSmart AI, menu, catalogue, orders\n\nReply ORDER 2B"},
+        {"image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800", "caption": "🤖 *Pro Bot - R5,000*\nTrading Bot / Advanced automation\n\nReply ORDER 2C"},
     ],
     "3": [
-        {"image": "https://codenine.dev/images/shop-basic.jpg", "caption": "🛒 *Basic Shop - R2,500*\nProducts + Cart + WhatsApp Order\n\nReply ORDER 3A"},
-        {"image": "https://codenine.dev/images/shop-pro.jpg", "caption": "🛒 *Pro Shop - R4,500*\nPayment Gateway + Inventory\n\nReply ORDER 3B"},
-        {"image": "https://codenine.dev/images/shop-fleet.jpg", "caption": "🛒 *Fleet Shop - R6,500*\nFull management system\n\nReply ORDER 3C"},
+        {"image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800", "caption": "🛒 *Basic Shop - R2,500*\nProducts + Cart + WhatsApp Order\n\nReply ORDER 3A"},
+        {"image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800", "caption": "🛒 *Pro Shop - R4,500*\nPayment Gateway + Inventory\n\nReply ORDER 3B"},
+        {"image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800", "caption": "🛒 *Fleet Shop - R6,500*\nFull management system\n\nReply ORDER 3C"},
     ],
     "5": [
         {"image": "https://codenine-website-o06t.onrender.com/images/individual.jpeg", "caption": "🟢 *Wally Orders - Individual Shop - R999*\nYour own WhatsApp Shop, catalogue, orders\n\nReply ORDER 5A"},
@@ -121,10 +120,12 @@ def get_bot_reply(msg):
     if m.startswith("order"):
         return f"✅ *Order Received: {m.upper()}*\n\nThanks! Walter will contact you now to confirm and start your project.\n\nOr chat direct: +27 69 107 7549\n\nType MENU for more"
     if m.startswith("add "):
-        return None  # handled in webhook with cart
+        return None
     if m == "cart":
         return None
     if m == "checkout":
+        return None
+    if m in ["pay1", "pay2", "pay3", "pay 1", "pay 2", "pay 3"]:
         return None
     if m == "1":
         return "🌐 *WEBSITE CATALOG: Scroll to see packages 👇*\n\nSTARTER R1,500 - Gallery + Whatsapp button\nSTANDARD R2,500 - MOST POPULAR - E-commerce + Cart + Pay\nFLEET R6,500 - Full company site + Fleet management\n\nADD: Logo R750, Domain R500/yr, Hosting R300/yr\n\nType MENU"
@@ -168,11 +169,18 @@ def send_package_carousel(to, package_key):
             send_whatsapp_image(to, item["image"], item["caption"])
 
 def send_demo_category(to, cat_id):
-    # Sends pictures for that category - Burgers / Pizzas / etc
     if cat_id in DEMO_ITEMS:
         for item in DEMO_ITEMS[cat_id]:
             send_whatsapp_image(to, item["image"], item["caption"])
         send_whatsapp_message(to, "🛒 To add: Reply ADD + item name\nExample: ADD BEEF\n\nTo see cart: Reply CART\nTo checkout: Reply CHECKOUT\nTo go back: Reply DEMO")
+
+def notify_owner(order_text):
+    # Sends order to YOU - Walter - so you see every client request + payment
+    try:
+        if OWNER_NUMBER and OWNER_NUMBER != "":
+            send_whatsapp_message(OWNER_NUMBER, order_text)
+    except Exception as e:
+        print(f"Notify owner error: {e}")
 
 def send_telegram_message(chat_id, text):
     if not BOT_TOKEN:
@@ -250,7 +258,6 @@ def whatsapp_webhook():
             if "messages" in entry:
                 msg_obj = entry["messages"][0]
                 from_num = msg_obj["from"]
-                # === BUTTON CLICKS ===
                 if msg_obj.get("type") == "interactive":
                     interactive = msg_obj["interactive"]
                     if "button_reply" in interactive:
@@ -274,15 +281,19 @@ def whatsapp_webhook():
                         send_demo_category(from_num, btn_id)
                     return "ok", 200
                 text = msg_obj.get("text", {}).get("body", "")
-                # === HI -> SHOW 3 BUTTONS ===
                 if text and text.strip().lower() in ["hi", "hello", "hey", "menu"]:
                     send_welcome_buttons(from_num)
                     return "ok", 200
                 if text and text.strip().lower() == "demo":
                     send_demo_shop(from_num)
                     return "ok", 200
-                # === DEMO CART ===
                 low = text.strip().lower() if text else ""
+                # === PACKAGE ORDER - notify YOU ===
+                if low.startswith("order"):
+                    reply = get_bot_reply(text)
+                    send_whatsapp_message(from_num, reply)
+                    notify_owner(f"🔔 *NEW PACKAGE ORDER*\n\nFrom: +{from_num}\nOrder: {text.upper()}\n\nCall them to confirm payment + start project.")
+                    return "ok", 200
                 if low.startswith("add "):
                     item = text.strip()[4:].upper()
                     CARTS.setdefault(from_num, []).append(item)
@@ -297,8 +308,30 @@ def whatsapp_webhook():
                     return "ok", 200
                 if low == "checkout":
                     items = CARTS.get(from_num, [])
-                    send_whatsapp_message(from_num, f"💳 *Checkout*\n\nItems: {', '.join(items) if items else 'None'}\n\nHow do you want to pay?\n1. Pay on Delivery\n2. EFT / Bank Transfer\n3. Card on Delivery\n\nReply your Name + Address, Walter will confirm your order.")
+                    if not items:
+                        send_whatsapp_message(from_num, "🛒 Cart is empty. Reply DEMO to shop first.")
+                        return "ok", 200
+                    PENDING_ORDERS[from_num] = {"items": items, "payment": None}
                     CARTS[from_num] = []
+                    send_whatsapp_message(from_num, f"💳 *Checkout*\n\nItems: {', '.join(items)}\n\nHow do you want to pay?\nReply:\nPAY1 - Pay on Delivery\nPAY2 - EFT / Bank Transfer\nPAY3 - Card on Delivery")
+                    return "ok", 200
+                # === PAYMENT CHOICE ===
+                if low in ["pay1", "pay 1", "pay2", "pay 2", "pay3", "pay 3"] and from_num in PENDING_ORDERS:
+                    pay_map = {"pay1": "Pay on Delivery", "pay 1": "Pay on Delivery", "pay2": "EFT / Bank Transfer", "pay 2": "EFT / Bank Transfer", "pay3": "Card on Delivery", "pay 3": "Card on Delivery"}
+                    payment = pay_map[low]
+                    PENDING_ORDERS[from_num]["payment"] = payment
+                    if payment == "EFT / Bank Transfer":
+                        send_whatsapp_message(from_num, f"🏦 *EFT Payment*\n\nPayment: {payment}\n\nBank: [PUT YOUR BANK HERE]\nAccount: [PUT YOUR ACCOUNT HERE]\nRef: {from_num[-4:]}\n\nNow reply your Name + Address to confirm order.")
+                    else:
+                        send_whatsapp_message(from_num, f"✅ Payment: {payment}\n\nNow reply your Name + Address to confirm order.")
+                    return "ok", 200
+                # === NAME + ADDRESS AFTER CHECKOUT + PAYMENT ===
+                if from_num in PENDING_ORDERS and PENDING_ORDERS[from_num].get("payment"):
+                    order = PENDING_ORDERS.pop(from_num)
+                    items = order["items"]
+                    payment = order["payment"]
+                    send_whatsapp_message(from_num, f"✅ *Order Confirmed!*\n\nThank you {text}!\n\nYour order: {', '.join(items)}\nPayment: {payment}\n\nWalter will contact you now to confirm delivery / payment.\n\nReply DEMO to order again, or MENU for packages.")
+                    notify_owner(f"🔔 *NEW DEMO SHOP ORDER*\n\nFrom: +{from_num}\nName / Address: {text}\nItems: {', '.join(items)}\nPayment: {payment}\n\nCall customer to confirm + take payment.")
                     return "ok", 200
                 reply = get_bot_reply(text)
                 if reply:
