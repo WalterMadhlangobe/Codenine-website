@@ -11,56 +11,73 @@ PHONE_NUMBER_ID = os.getenv("PHONE_NUMBER_ID")
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 VERIFY_TOKEN = os.getenv("VERIFY_TOKEN", "codenine123")
 
-# ===== 3 BUTTONS - VIEW MENU / DEMO SHOP / ABOUT =====
+# ================= PICTURES - CHANGE THESE LINKS TO YOUR OWN LATER =================
+# These are real photos so every menu shows a picture, not just text
+DEMO_ITEMS = {
+    "DEMO_BURGERS": [
+        {"image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", "caption": "🍔 *Beef Burger - R85*\nJuicy beef, cheese, chips\n\nReply: ADD BEEF"},
+        {"image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800", "caption": "🍔 *Chicken Burger - R75*\nGrilled chicken, mayo\n\nReply: ADD CHICKEN"},
+        {"image": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800", "caption": "🍔 *Cheese Burger - R95*\nDouble cheese, sauce\n\nReply: ADD CHEESE"},
+    ],
+    "DEMO_PIZZAS": [
+        {"image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800", "caption": "🍕 *Margherita - R110*\nCheese, tomato\n\nReply: ADD MARGHERITA"},
+        {"image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800", "caption": "🍕 *Chicken Mayo - R130*\nChicken, mayo, cheese\n\nReply: ADD CHICKEN MAYO"},
+    ],
+    "DEMO_DRINKS": [
+        {"image": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800", "caption": "🥤 *Coke - R25*\nCold 330ml\n\nReply: ADD COKE"},
+        {"image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800", "caption": "🥤 *Juice - R30*\nOrange / Apple\n\nReply: ADD JUICE"},
+    ],
+    "DEMO_DESSERTS": [
+        {"image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800", "caption": "🍰 *Ice Cream - R40*\nVanilla / Chocolate\n\nReply: ADD ICE CREAM"},
+        {"image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800", "caption": "🍰 *Malva Pudding - R50*\nWith custard\n\nReply: ADD MALVA"},
+    ],
+}
+# Simple cart in memory - for demo
+CARTS = {}
 
+# ===== 3 BUTTONS - VIEW MENU / DEMO SHOP / ABOUT =====
 def send_welcome_buttons(to):
     url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {
-        "messaging_product": "whatsapp",
-        "to": to,
-        "type": "interactive",
-        "interactive": {
-            "type": "button",
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive",
+        "interactive": {"type": "button",
             "body": {"text": "👋 Welcome to CodeNiNE!\nBuilt to Complete / Style\n\nWhat do you need?"},
-            "action": {
-                "buttons": [
-                    {"type": "reply", "reply": {"id": "VIEW_MENU", "title": "View Menu"}},
-                    {"type": "reply", "reply": {"id": "DEMO_SHOP", "title": "Demo Shop"}},
-                    {"type": "reply", "reply": {"id": "ABOUT", "title": "About"}}
-                ]
-            }
-        }
-    }
+            "action": {"buttons": [
+                {"type": "reply", "reply": {"id": "VIEW_MENU", "title": "View Menu"}},
+                {"type": "reply", "reply": {"id": "DEMO_SHOP", "title": "Demo Shop"}},
+                {"type": "reply", "reply": {"id": "ABOUT", "title": "About"}}]}}}
+    requests.post(url, headers=headers, json=payload)
+
+def send_menu_list(to):
+    url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
+    headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive",
+        "interactive": {"type": "list",
+            "body": {"text": "📋 CodeNiNE Menu - Tap to view:"},
+            "action": {"button": "View Menu", "sections": [{"title": "Our Packages", "rows": [
+                {"id": "MENU_1", "title": "1 Website Packages"},
+                {"id": "MENU_2", "title": "2 Bot Packages"},
+                {"id": "MENU_3", "title": "3 E-Commerce Packages"},
+                {"id": "MENU_4", "title": "4 Custom Trading Bots"},
+                {"id": "MENU_5", "title": "5 Wally Orders Shop"},
+                {"id": "MENU_6", "title": "6 Talk to Founder Walter"},
+                {"id": "MENU_7", "title": "7 Full Catalog"}]}]}}}
     requests.post(url, headers=headers, json=payload)
 
 def send_demo_shop(to):
     url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {
-        "messaging_product": "whatsapp",
-        "to": to,
-        "type": "interactive",
-        "interactive": {
-            "type": "list",
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive",
+        "interactive": {"type": "list",
             "body": {"text": "🛒 Welcome to Demo Shop - Wally Orders!\nTry it like a real customer.\n\nPick a category:"},
-            "action": {
-                "button": "Shop Now",
-                "sections": [{
-                    "title": "Demo Shop",
-                    "rows": [
-                        {"id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese"},
-                        {"id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo"},
-                        {"id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water"},
-                        {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}
-                    ]
-                }]
-            }
-        }
-    }
+            "action": {"button": "Shop Now", "sections": [{"title": "Demo Shop", "rows": [
+                {"id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese"},
+                {"id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo"},
+                {"id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water"},
+                {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}]}]}}}
     requests.post(url, headers=headers, json=payload)
+
 # ================= MENU =================
-# NEW MENU - Added Wally Orders as 5
 MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style
 1️⃣ Website Packages
 2️⃣ Bot Packages
@@ -72,8 +89,6 @@ MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style
 Reply with number (1-7) or type MENU"""
 
 # ================= PACKAGES WITH PICTURES =================
-# Replace these links with your real pictures uploaded to your website / Imgur / Cloudinary
-# Each package = 3 cards that look like horizontal scroll in chat
 PACKAGES = {
     "1": [
         {"image": "https://codenine.dev/images/website-basic.jpg", "caption": "🌐 *Basic Website - R1,500*\n1-page website + WhatsApp button + Gallery\n\nTap to order: Reply ORDER 1A"},
@@ -103,9 +118,14 @@ def get_bot_reply(msg):
     m = msg.lower().strip()
     if m in ["hi", "hello", "hey", "menu", "/start", "start", "sawubona", "dumela"]:
         return MENU
-    # ORDER handling - when customer taps Order
     if m.startswith("order"):
         return f"✅ *Order Received: {m.upper()}*\n\nThanks! Walter will contact you now to confirm and start your project.\n\nOr chat direct: +27 69 107 7549\n\nType MENU for more"
+    if m.startswith("add "):
+        return None  # handled in webhook with cart
+    if m == "cart":
+        return None
+    if m == "checkout":
+        return None
     if m == "1":
         return "🌐 *WEBSITE CATALOG: Scroll to see packages 👇*\n\nSTARTER R1,500 - Gallery + Whatsapp button\nSTANDARD R2,500 - MOST POPULAR - E-commerce + Cart + Pay\nFLEET R6,500 - Full company site + Fleet management\n\nADD: Logo R750, Domain R500/yr, Hosting R300/yr\n\nType MENU"
     if m == "2":
@@ -134,25 +154,25 @@ def send_whatsapp_message(to, text):
     print(f"WA -> {r.status_code}")
 
 def send_whatsapp_image(to, image_url, caption):
-    # NEW: Sends picture + caption - this is the website-feel carousel
     if not WHATSAPP_TOKEN or not PHONE_NUMBER_ID:
         return
     url = f"https://graph.facebook.com/v19.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {
-        "messaging_product": "whatsapp",
-        "to": to,
-        "type": "image",
-        "image": {"link": image_url, "caption": caption}
-    }
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "image", "image": {"link": image_url, "caption": caption}}
     r = requests.post(url, headers=headers, json=payload)
     print(f"WA IMAGE -> {r.status_code} {r.text[:200]}")
 
 def send_package_carousel(to, package_key):
-    # Sends 3 images one after another = looks like horizontal scroll
     if package_key in PACKAGES:
         for item in PACKAGES[package_key]:
             send_whatsapp_image(to, item["image"], item["caption"])
+
+def send_demo_category(to, cat_id):
+    # Sends pictures for that category - Burgers / Pizzas / etc
+    if cat_id in DEMO_ITEMS:
+        for item in DEMO_ITEMS[cat_id]:
+            send_whatsapp_image(to, item["image"], item["caption"])
+        send_whatsapp_message(to, "🛒 To add: Reply ADD + item name\nExample: ADD BEEF\n\nTo see cart: Reply CART\nTo checkout: Reply CHECKOUT\nTo go back: Reply DEMO")
 
 def send_telegram_message(chat_id, text):
     if not BOT_TOKEN:
@@ -183,6 +203,7 @@ def logo():
             from flask import send_file
             return send_file(path, mimetype="image/png")
     return "logo not found", 404
+
 @app.route("/images/<filename>")
 def serve_image(filename):
     for path in [f"static/images/{filename}", f"templates/images/{filename}", f"images/{filename}"]:
@@ -190,6 +211,7 @@ def serve_image(filename):
             from flask import send_file
             return send_file(path)
     return "image not found", 404
+
 @app.route("/privacy-policy")
 def privacy_policy():
     return """ <html><head><title>Privacy Policy - CodeNiNE</title></head> <body style="font-family:Arial; padding:40px; max-width:800px; margin:auto;"> <h1>Privacy Policy - CodeNiNE</h1> <p><b>Effective Date:</b> November 1, 2026</p> <p>CodeNiNE ("we", "us") respects your privacy. This policy explains how we handle data for our WhatsApp and Telegram bots.</p> <h2>1. Information We Collect</h2> <p>We only collect your phone number, name, and messages you send to our bot to provide services.</p> <h2>2. How We Use It</h2> <p>To reply to your inquiries, provide catalog information, and connect you to our founder Walter.</p> <h2>3. No Sharing</h2> <p>We do not sell or share your data with third parties. Data stays on our secure servers (Render).</p> <h2>4. Contact</h2> <p>Email: walter@codenine.dev | WhatsApp: +27 81 211 6710</p> <p>©️ 2026 CodeNiNE - Built to Complete</p> </body></html> """, 200
@@ -205,7 +227,8 @@ def telegram_webhook():
             chat_id = data["message"]["chat"]["id"]
             text = data["message"].get("text", "")
             reply = get_bot_reply(text)
-            send_telegram_message(chat_id, reply)
+            if reply:
+                send_telegram_message(chat_id, reply)
     except Exception as e:
         print(f"Telegram Error: {e}")
     return "ok", 200
@@ -227,39 +250,60 @@ def whatsapp_webhook():
             if "messages" in entry:
                 msg_obj = entry["messages"][0]
                 from_num = msg_obj["from"]
-                # === BUTTON CLICKS - PASTE HERE ===
+                # === BUTTON CLICKS ===
                 if msg_obj.get("type") == "interactive":
                     interactive = msg_obj["interactive"]
                     if "button_reply" in interactive:
                         btn_id = interactive["button_reply"]["id"]
                     else:
                         btn_id = interactive["list_reply"]["id"]
-
                     if btn_id == "VIEW_MENU":
                         send_menu_list(from_num)
                     elif btn_id == "DEMO_SHOP":
                         send_demo_shop(from_num)
                     elif btn_id == "ABOUT":
-                        send_whatsapp_message(from_num,
-                                              "✨ About CodeNiNE\nWe build websites, bots, e-commerce & trading bots.\nBuilt to Complete / Style.\n\nTap View Menu to see packages.")
+                        send_whatsapp_message(from_num, "✨ About CodeNiNE\nWe build websites, bots, e-commerce & trading bots.\nBuilt to Complete / Style.\n\nTap View Menu to see packages.")
                         send_welcome_buttons(from_num)
                     elif btn_id.startswith("MENU_"):
                         num = btn_id.replace("MENU_", "")
-                        send_whatsapp_message(from_num, MENU.get(num, "Package not found"))
+                        reply = get_bot_reply(num)
+                        send_whatsapp_message(from_num, reply)
                         if num in ["1", "2", "3", "5"]:
                             send_package_carousel(from_num, num)
                     elif btn_id.startswith("DEMO_"):
-                        send_whatsapp_message(from_num, f"You clicked {btn_id} - Demo menu coming next!")
+                        send_demo_category(from_num, btn_id)
                     return "ok", 200
                 text = msg_obj.get("text", {}).get("body", "")
                 # === HI -> SHOW 3 BUTTONS ===
                 if text and text.strip().lower() in ["hi", "hello", "hey", "menu"]:
                     send_welcome_buttons(from_num)
                     return "ok", 200
+                if text and text.strip().lower() == "demo":
+                    send_demo_shop(from_num)
+                    return "ok", 200
+                # === DEMO CART ===
+                low = text.strip().lower() if text else ""
+                if low.startswith("add "):
+                    item = text.strip()[4:].upper()
+                    CARTS.setdefault(from_num, []).append(item)
+                    send_whatsapp_message(from_num, f"✅ Added {item} to cart 🛒\n\nReply CART to view cart\nReply DEMO to add more")
+                    return "ok", 200
+                if low == "cart":
+                    items = CARTS.get(from_num, [])
+                    if not items:
+                        send_whatsapp_message(from_num, "🛒 Your cart is empty.\nReply DEMO to shop.")
+                    else:
+                        send_whatsapp_message(from_num, "🛒 *Your Cart:*\n" + "\n".join([f"• {i}" for i in items]) + "\n\nReply CHECKOUT to pay\nReply DEMO to add more")
+                    return "ok", 200
+                if low == "checkout":
+                    items = CARTS.get(from_num, [])
+                    send_whatsapp_message(from_num, f"💳 *Checkout*\n\nItems: {', '.join(items) if items else 'None'}\n\nHow do you want to pay?\n1. Pay on Delivery\n2. EFT / Bank Transfer\n3. Card on Delivery\n\nReply your Name + Address, Walter will confirm your order.")
+                    CARTS[from_num] = []
+                    return "ok", 200
                 reply = get_bot_reply(text)
-                send_whatsapp_message(from_num, reply)
-                # NEW: If user taps 1,2,3,5 - send pictures after text
-                clean = text.lower().strip()
+                if reply:
+                    send_whatsapp_message(from_num, reply)
+                clean = text.lower().strip() if text else ""
                 if clean in ["1", "2", "3", "5"]:
                     send_package_carousel(from_num, clean)
     except Exception as e:
