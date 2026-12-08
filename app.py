@@ -43,9 +43,9 @@ PACKAGES = {
         {"image": "https://codenine.dev/images/shop-fleet.jpg", "caption": "🛒 *Fleet Shop - R6,500*\nFull management system\n\nReply ORDER 3C"},
     ],
     "5": [
-        {"image": "https://codenine.dev/images/wally-individual.jpg", "caption": "🟢 *Wally Orders - Individual Shop - R999*\nYour own WhatsApp Shop, catalogue, orders\n\nReply ORDER 5A"},
-        {"image": "https://codenine.dev/images/wally-mall.jpg", "caption": "🟢 *Wally Orders - Mall Listing - R499*\nYour shop inside Wally Orders Mall\n\nReply ORDER 5B"},
-        {"image": "https://codenine.dev/images/wally-combo.jpg", "caption": "🟢 *Wally Orders - Combo - R1,299* ⭐ BEST VALUE\nIndividual + Mall, both\n\nReply ORDER 5C"},
+        {"image": "https://codenine.dev/images/individual.jpeg", "caption": "🟢 *Wally Orders - Individual Shop - R999*\nYour own WhatsApp Shop, catalogue, orders\n\nReply ORDER 5A"},
+        {"image": "https://codenine.dev/images/mall.listing.jpeg", "caption": "🟢 *Wally Orders - Mall Listing - R499*\nYour shop inside Wally Orders Mall\n\nReply ORDER 5B"},
+        {"image": "https://codenine.dev/images/combo.jpeg", "caption": "🟢 *Wally Orders - Combo - R1,299* ⭐ BEST VALUE\nIndividual + Mall, both\n\nReply ORDER 5C"},
     ],
 }
 
@@ -135,7 +135,13 @@ def logo():
             from flask import send_file
             return send_file(path, mimetype="image/png")
     return "logo not found", 404
-
+@app.route("/images/<filename>")
+def serve_image(filename):
+    for path in [f"static/images/{filename}", f"templates/images/{filename}", f"images/{filename}"]:
+        if os.path.exists(path):
+            from flask import send_file
+            return send_file(path)
+    return "image not found", 404
 @app.route("/privacy-policy")
 def privacy_policy():
     return """ <html><head><title>Privacy Policy - CodeNiNE</title></head> <body style="font-family:Arial; padding:40px; max-width:800px; margin:auto;"> <h1>Privacy Policy - CodeNiNE</h1> <p><b>Effective Date:</b> November 1, 2026</p> <p>CodeNiNE ("we", "us") respects your privacy. This policy explains how we handle data for our WhatsApp and Telegram bots.</p> <h2>1. Information We Collect</h2> <p>We only collect your phone number, name, and messages you send to our bot to provide services.</p> <h2>2. How We Use It</h2> <p>To reply to your inquiries, provide catalog information, and connect you to our founder Walter.</p> <h2>3. No Sharing</h2> <p>We do not sell or share your data with third parties. Data stays on our secure servers (Render).</p> <h2>4. Contact</h2> <p>Email: walter@codenine.dev | WhatsApp: +27 81 211 6710</p> <p>©️ 2026 CodeNiNE - Built to Complete</p> </body></html> """, 200
