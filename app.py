@@ -42,25 +42,9 @@ TAILOR_DATA = CLIENTS.get("tailor manyama", {})
 print(f"HQ loaded {len(CLIENTS)} shops: {list(CLIENTS.keys())}")
 
 # ================= PICTURES =================
-DEMO_ITEMS = {
-    "DEMO_BURGERS": [
-        {"image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", "caption": "🍔 *Beef Burger - R85*\nJuicy beef, cheese, chips\n\nReply: ADD BEEF"},
-        {"image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800", "caption": "🍔 *Chicken Burger - R75*\nGrilled chicken, mayo\n\nReply: ADD CHICKEN"},
-        {"image": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800", "caption": "🍔 *Cheese Burger - R95*\nDouble cheese, sauce\n\nReply: ADD CHEESE"},
-    ],
-    "DEMO_PIZZAS": [
-        {"image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800", "caption": "🍕 *Margherita - R110*\nCheese, tomato\n\nReply: ADD MARGHERITA"},
-        {"image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800", "caption": "🍕 *Chicken Mayo - R130*\nChicken, mayo, cheese\n\nReply: ADD CHICKEN MAYO"},
-    ],
-    "DEMO_DRINKS": [
-        {"image": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800", "caption": "🥤 *Coke - R25*\nCold 330ml\n\nReply: ADD COKE"},
-        {"image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800", "caption": "🥤 *Juice - R30*\nOrange / Apple\n\nReply: ADD JUICE"},
-    ],
-    "DEMO_DESSERTS": [
-        {"image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800", "caption": "🍰 *Ice Cream - R40*\nVanilla / Chocolate\n\nReply: ADD ICE CREAM"},
-        {"image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800", "caption": "🍰 *Malva Pudding - R50*\nWith custard\n\nReply: ADD MALVA"},
-    ],
-}
+# DEMO_ITEMS now comes from Codenine_Demo.json
+DEMO_ITEMS = CODENINE_DATA.get("demo_items", {})
+
 CARTS = {}
 PENDING_ORDERS = {}  # from_num -> {"items": [], "payment": "?"}
 OWNER_NUMBER_CONST = OWNER_NUMBER
@@ -101,38 +85,9 @@ def send_demo_shop(to, client_data=None):
     payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive", "interactive": {"type": "list", "body": {"text": demo_text}, "action": {"button": "Shop Now", "sections": sections}}}
     requests.post(url, headers=headers, json=payload)
 
-MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style
-1️⃣ Website Packages
-2️⃣ Bot Packages
-3️⃣ E-Commerce Packages
-4️⃣ Custom Trading Bots
-5️⃣ Wally Orders WhatsApp Shop
-6️⃣ Talk to Founder Walter
-7️⃣ Full CodeNiNE Catalog
-Reply with number (1-7) or type MENU"""
-
-PACKAGES = {
-    "1": [
-        {"image": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800", "caption": "🌐 *Basic Website - R1,500*\n1-page website + WhatsApp button + Gallery\n\nTap to order: Reply ORDER 1A"},
-        {"image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800", "caption": "🌐 *Standard Website - R2,500* ⭐ MOST POPULAR\nE-commerce + Cart + Pay + 5 pages\n\nTap to order: Reply ORDER 1B"},
-        {"image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800", "caption": "🌐 *Fleet Website - R6,500*\nFull company site + Fleet management\n\nTap to order: Reply ORDER 1C"},
-    ],
-    "2": [
-        {"image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800", "caption": "🤖 *Auto Reply Bot - R1,500*\nAnswers customers 24/7 on WhatsApp\n\nReply ORDER 2A"},
-        {"image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800", "caption": "🤖 *AI Business Bot - R2,800* ⭐ MOST POPULAR\nSmart AI, menu, catalogue, orders\n\nReply ORDER 2B"},
-        {"image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800", "caption": "🤖 *Pro Bot - R5,000*\nTrading Bot / Advanced automation\n\nReply ORDER 2C"},
-    ],
-    "3": [
-        {"image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800", "caption": "🛒 *Basic Shop - R2,500*\nProducts + Cart + WhatsApp Order\n\nReply ORDER 3A"},
-        {"image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800", "caption": "🛒 *Pro Shop - R4,500*\nPayment Gateway + Inventory\n\nReply ORDER 3B"},
-        {"image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800", "caption": "🛒 *Fleet Shop - R6,500*\nFull management system\n\nReply ORDER 3C"},
-    ],
-    "5": [
-        {"image": "https://codenine-website-o06t.onrender.com/images/individual.jpeg", "caption": "🟢 *Wally Orders - Individual Shop - R999*\nYour own WhatsApp Shop, catalogue, orders\n\nReply ORDER 5A"},
-        {"image": "https://codenine-website-o06t.onrender.com/images/mall.listing.jpeg", "caption": "🟢 *Wally Orders - Mall Listing - R499*\nYour shop inside Wally Orders Mall\n\nReply ORDER 5B"},
-        {"image": "https://codenine-website-o06t.onrender.com/images/combo.jpeg", "caption": "🟢 *Wally Orders - Combo - R1,299* ⭐ BEST VALUE\nIndividual + Mall, both\n\nReply ORDER 5C"},
-    ],
-}
+MENU = CODENINE_DATA.get("menu_full_text", "👋 Welcome to CodeNiNE! Built to Complete / Style\n1 Website Packages\n2 Bot Packages\n3 E-Commerce Packages\n4 Custom Trading Bots\n5 Wally Orders WhatsApp Shop\n6 Talk to Founder Walter\n7 Full CodeNiNE Catalog\nReply with number (1-7) or type MENU")
+# PACKAGES now comes from Codenine_Demo.json
+PACKAGES = CODENINE_DATA.get("packages", {})
 
 def get_bot_reply(msg):
     if not msg:
@@ -150,20 +105,10 @@ def get_bot_reply(msg):
         return None
     if m in ["pay1", "pay2", "pay3", "pay 1", "pay 2", "pay 3"]:
         return None
-    if m == "1":
-        return "🌐 *WEBSITE CATALOG: Scroll to see packages 👇*\n\nSTARTER R1,500 - Gallery + Whatsapp button\nSTANDARD R2,500 - MOST POPULAR - E-commerce + Cart + Pay\nFLEET R6,500 - Full company site + Fleet management\n\nADD: Logo R750, Domain R500/yr, Hosting R300/yr\n\nType MENU"
-    if m == "2":
-        return "🤖 *BOT CATALOG: Scroll to see packages 👇*\n\nSTARTER R1,500 - Auto Reply Bot\nSTANDARD R2,800 - MOST POPULAR - AI Business Bot\nPRO R5,000 - Trading Bot\n\nWorks on Whatsapp, Telegram, Instagram, Website\n\nType MENU"
-    if m == "3":
-        return "🛒 *E-COMMERCE CATALOG: Scroll 👇*\n\nBasic Shop R2,500 - Products + Cart + Whatsapp Order\nPro Shop R4,500 - Payment Gateway + Inventory\nFLEET R6,500 - Full management\n\nType MENU"
-    if m == "4":
-        return "⚙️ *CUSTOM TRADING BOTS:*\n\nMetaTrader 4/5 Bots - R5,000+\nCrypto Bots - R5,000+\nForex Automation\n\nTalk to Walter for custom quote\n\nType MENU"
-    if m == "5":
-        return "🟢 *WALLY ORDERS - WHATSAPP SHOP: Scroll 👇*\n\nIndividual Shop R999 - Your own WhatsApp Shop\nMall Listing R499 - Inside Wally Orders Mall\nCombo R1,299 - BEST VALUE - Both\n\nWe build your shop in 1 day. You get orders on WhatsApp.\n\nType MENU"
-    if m == "6":
-        return "📞 *TALK TO FOUNDER:*\n\nWalter Madhlangobe\nWhatsApp: +27 69 107 7549\nTelegram: @CodeNINE_dev\nEmail: walter@codenine.dev\n\nType MENU"
-    if m == "7":
-        return "📂 *FULL CODENINE CATALOG:*\n\nWe build:\n• Websites\n• Whatsapp/Telegram Bots\n• E-Commerce\n• Trading Bots\n• Wally Orders WhatsApp Shops\n• Company Logos\n\nVisit: codenine.dev\n\nType MENU"
+    # Replies 1-7 now come from Codenine_Demo.json
+    replies = CODENINE_DATA.get("replies", {})
+    if m in replies:
+        return replies[m]
     return f"You said: {msg}\n\n{MENU}"
 
 # ================= SEND FUNCTIONS =================

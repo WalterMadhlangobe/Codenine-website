@@ -5,9 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="39c58c45-f59a-4ea5-ad05-46ef61eea459" name="Changes" comment="add wally pictures">
-      <change afterPath="$PROJECT_DIR$/Clients/Codenine_Demo.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Clients/Tailor_Manyama.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/codenine website.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Codenine-Whatsapp-ShopHQ.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
     </list>
