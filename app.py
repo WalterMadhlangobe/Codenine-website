@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 load_dotenv()
 import os
+import json
 import requests
 from flask import Flask, request
 app = Flask(__name__)
@@ -11,6 +12,34 @@ PHONE_NUMBER_ID = os.getenv("PHONE_NUMBER_ID")
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 VERIFY_TOKEN = os.getenv("VERIFY_TOKEN", "codenine123")
 OWNER_NUMBER = "27691077549"  # <-- Walter, you get all orders here. Change if needed.
+# ================= LOAD CLIENTS - HQ LOADER =================
+# This loads all JSON files from Clients/ folder
+# app.py will READ from them, not change them
+def load_clients():
+    clients = {}
+    folder = "Clients"
+    if not os.path.exists(folder):
+        print("No Clients folder found!")
+        return clients
+    for filename in os.listdir(folder):
+        if filename.endswith(".json"):
+            path = os.path.join(folder, filename)
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    # Use business_name as key, e.g. "codenine demo"
+                    key = data.get("business_name", filename).lower()
+                    clients[key] = data
+                    print(f"Loaded client: {key} from {filename}")
+            except Exception as e:
+                print(f"Error loading {filename}: {e}")
+    return clients
+
+CLIENTS = load_clients()
+# For now, CodeNiNE Demo is the default shop
+CODENINE_DATA = CLIENTS.get("codenine demo", {})
+TAILOR_DATA = CLIENTS.get("tailor manyama", {})
+print(f"HQ loaded {len(CLIENTS)} shops: {list(CLIENTS.keys())}")
 
 # ================= PICTURES =================
 DEMO_ITEMS = {
@@ -37,45 +66,39 @@ PENDING_ORDERS = {}  # from_num -> {"items": [], "payment": "?"}
 OWNER_NUMBER_CONST = OWNER_NUMBER
 
 # ===== 3 BUTTONS =====
-def send_welcome_buttons(to):
+def send_welcome_buttons(to, client_data=None):
+    # If no client given, use CodeNiNE Demo
+    if client_data is None:
+        client_data = CODENINE_DATA
+    welcome_text = client_data.get("welcome_message", "👋 Welcome to CodeNiNE!\nBuilt to Complete / Style\n\nWhat do you need?")
+    buttons = client_data.get("buttons", [
+        {"id": "VIEW_MENU", "title": "View Menu"},
+        {"id": "DEMO_SHOP", "title": "Demo Shop"},
+        {"id": "ABOUT", "title": "About"}
+    ])
     url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive",
-        "interactive": {"type": "button",
-            "body": {"text": "👋 Welcome to CodeNiNE!\nBuilt to Complete / Style\n\nWhat do you need?"},
-            "action": {"buttons": [
-                {"type": "reply", "reply": {"id": "VIEW_MENU", "title": "View Menu"}},
-                {"type": "reply", "reply": {"id": "DEMO_SHOP", "title": "Demo Shop"}},
-                {"type": "reply", "reply": {"id": "ABOUT", "title": "About"}}]}}}
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive", "interactive": {"type": "button", "body": {"text": welcome_text}, "action": {"buttons": [{"type": "reply", "reply": {"id": b["id"], "title": b["title"]}} for b in buttons]}}}
     requests.post(url, headers=headers, json=payload)
 
-def send_menu_list(to):
+def send_menu_list(to, client_data=None):
+    if client_data is None:
+        client_data = CODENINE_DATA
+    menu_text = client_data.get("menu_text", "📋 CodeNiNE Menu - Tap to view:")
+    sections = client_data.get("menu_sections", [{"title": "Our Packages", "rows": [{"id": "MENU_1", "title": "1 Website Packages"}, {"id": "MENU_2", "title": "2 Bot Packages"}, {"id": "MENU_3", "title": "3 E-Commerce Packages"}, {"id": "MENU_4", "title": "4 Custom Trading Bots"}, {"id": "MENU_5", "title": "5 Wally Orders Shop"}, {"id": "MENU_6", "title": "6 Talk to Founder Walter"}, {"id": "MENU_7", "title": "7 Full Catalog"}]}])
     url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive",
-        "interactive": {"type": "list",
-            "body": {"text": "📋 CodeNiNE Menu - Tap to view:"},
-            "action": {"button": "View Menu", "sections": [{"title": "Our Packages", "rows": [
-                {"id": "MENU_1", "title": "1 Website Packages"},
-                {"id": "MENU_2", "title": "2 Bot Packages"},
-                {"id": "MENU_3", "title": "3 E-Commerce Packages"},
-                {"id": "MENU_4", "title": "4 Custom Trading Bots"},
-                {"id": "MENU_5", "title": "5 Wally Orders Shop"},
-                {"id": "MENU_6", "title": "6 Talk to Founder Walter"},
-                {"id": "MENU_7", "title": "7 Full Catalog"}]}]}}}
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive", "interactive": {"type": "list", "body": {"text": menu_text}, "action": {"button": "View Menu", "sections": sections}}}
     requests.post(url, headers=headers, json=payload)
 
-def send_demo_shop(to):
+def send_demo_shop(to, client_data=None):
+    if client_data is None:
+        client_data = CODENINE_DATA
+    demo_text = client_data.get("demo_shop_text", "🛒 Welcome to Demo Shop - Wally Orders!\nTry it like a real customer.\n\nPick a category:")
+    sections = client_data.get("demo_shop_sections", [{"title": "Demo Shop", "rows": [{"id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese"}, {"id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo"}, {"id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water"}, {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}]}])
     url = f"https://graph.facebook.com/v21.0/{PHONE_NUMBER_ID}/messages"
     headers = {"Authorization": f"Bearer {WHATSAPP_TOKEN}", "Content-Type": "application/json"}
-    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive",
-        "interactive": {"type": "list",
-            "body": {"text": "🛒 Welcome to Demo Shop - Wally Orders!\nTry it like a real customer.\n\nPick a category:"},
-            "action": {"button": "Shop Now", "sections": [{"title": "Demo Shop", "rows": [
-                {"id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese"},
-                {"id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo"},
-                {"id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water"},
-                {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}]}]}}}
+    payload = {"messaging_product": "whatsapp", "to": to, "type": "interactive", "interactive": {"type": "list", "body": {"text": demo_text}, "action": {"button": "Shop Now", "sections": sections}}}
     requests.post(url, headers=headers, json=payload)
 
 MENU = """👋 Welcome to CodeNiNE! Built to Complete / Style

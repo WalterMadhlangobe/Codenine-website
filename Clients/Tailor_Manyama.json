@@ -1,0 +1,32 @@
+{
+  "business_name": "Tailor Manyama",
+  "owner": "Thelma",
+  "city": "Harare",
+  "country": "Zimbabwe",
+  "currency": "USD",
+  "whatsapp_number": "+263773500470",
+  "ecocash_number": "TO_BE_ADDED",
+  "logo_url": "TO_BE_ADDED",
+  "welcome_message": "Welcome to Tailor Manyama ✂️🇿🇼\nHarare's Tailor for All Clothing",
+  "menu": {
+    "1": "Sew New Dress / Gown - from $15",
+    "2": "Sew Suit / Trousers / Shirt - from $12",
+    "3": "School Uniforms - from $15",
+    "4": "Traditional / African Wear - from $20",
+    "5": "Alterations - Fix / Adjust - from $2",
+    "6": "Talk to Thelma"
+  },
+  "alterations": {
+    "1": "Fix Zip - $2",
+    "2": "Make Shorter / Longer - $3",
+    "3": "Take In / Take Out - $5",
+    "4": "Fix Tear / Hole - $3",
+    "5": "Replace Buttons - $2"
+  },
+  "gallery": {
+    "dresses": ["PHOTO_1_LINK", "PHOTO_2_LINK", "PHOTO_3_LINK"],
+    "suits": ["PHOTO_1_LINK", "PHOTO_2_LINK"],
+    "school_uniforms": ["PHOTO_1_LINK"],
+    "traditional": ["PHOTO_1_LINK", "PHOTO_2_LINK"]
+  }
+}
