@@ -4,10 +4,10 @@
   "owner_number": "27691077549",
   "welcome_message": "Welcome to CodeNiNE! Built to Complete / Style - What do you need?",
   "buttons": [
-    {"id": "VIEW_MENU", "title": "View Menu"},
-    {"id": "AMIE_RELIE", "title": "Amie.Relie"},
-    {"id": "DEMO_SHOP", "title": "Demo Shop"},
-    {"id": "ABOUT", "title": "About"}
+    { "id": "VIEW_MENU", "title": "View Menu" },
+    { "id": "AMIE_RELIE", "title": "Amie.Relie" },
+    { "id": "DEMO_SHOP", "title": "Demo Shop" },
+    { "id": "ABOUT", "title": "About" }
   ],
   "about_message": "About CodeNiNE - We build websites, bots, e-commerce and trading bots. Built to Complete / Style. Tap View Menu to see packages.",
   "menu_text": "CodeNiNE Menu - Tap to view:",
@@ -15,13 +15,13 @@
     {
       "title": "Our Packages",
       "rows": [
-        {"id": "MENU_1", "title": "1 Website Packages"},
-        {"id": "MENU_2", "title": "2 Bot Packages"},
-        {"id": "MENU_3", "title": "3 E-Commerce Packages"},
-        {"id": "MENU_4", "title": "4 Custom Trading Bots"},
-        {"id": "MENU_5", "title": "5 Wally Orders Shop"},
-        {"id": "MENU_6", "title": "6 Talk to Founder Walter"},
-        {"id": "MENU_7", "title": "7 Full Catalog"}
+        { "id": "MENU_1", "title": "1 Website Packages" },
+        { "id": "MENU_2", "title": "2 Bot Packages" },
+        { "id": "MENU_3", "title": "3 E-Commerce Packages" },
+        { "id": "MENU_4", "title": "4 Custom Trading Bots" },
+        { "id": "MENU_5", "title": "5 Wally Orders Shop" },
+        { "id": "MENU_6", "title": "6 Talk to Founder Walter" },
+        { "id": "MENU_7", "title": "7 Full Catalog" }
       ]
     }
   ],
@@ -30,64 +30,80 @@
     {
       "title": "Demo Shop",
       "rows": [
-        {"id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese"},
-        {"id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo"},
-        {"id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water"},
-        {"id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva"}
+        { "id": "DEMO_BURGERS", "title": "Burgers", "description": "Beef, Chicken, Cheese" },
+        { "id": "DEMO_PIZZAS", "title": "Pizzas", "description": "Margherita, Chicken Mayo" },
+        { "id": "DEMO_DRINKS", "title": "Drinks", "description": "Coke, Juice, Water" },
+        { "id": "DEMO_DESSERTS", "title": "Desserts", "description": "Ice Cream, Malva" }
       ]
     }
   ],
-  "amie_shop_text": "Welcome to Amie.Relie Classic Boutique Paradise - Classic Elegance | Quality Fashion - What are you shopping for today?",
+  "amie_shop_text": "Welcome to Amie.Relie Classic Boutique Paradise - What are you shopping for today?",
   "amie_shop_sections": [
     {
-      "title": "MENS WEAR",
+      "title": "Amie.Relie",
       "rows": [
-        {"id": "AMIE_MENS_SHOES", "title": "Shoes", "description": "Mens shoes"},
-        {"id": "AMIE_MENS_TRACK", "title": "Track Bottoms", "description": "Mens track bottoms"},
-        {"id": "AMIE_MENS_TROUSERS", "title": "Trousers", "description": "Mens trousers"},
-        {"id": "AMIE_MENS_JEWELLERY", "title": "Jewellery", "description": "Mens jewellery"}
-      ]
-    },
-    {
-      "title": "WOMENS WEAR",
-      "rows": [
-        {"id": "AMIE_WOMENS_DRESSES", "title": "Dresses", "description": "Womens dresses"},
-        {"id": "AMIE_WOMENS_TRACK", "title": "Track Bottoms", "description": "Womens track bottoms"},
-        {"id": "AMIE_WOMENS_TROUSERS", "title": "Trousers", "description": "Womens trousers"},
-        {"id": "AMIE_WOMENS_SHOES", "title": "Shoes", "description": "Womens shoes and heels"},
-        {"id": "AMIE_WOMENS_BAGS", "title": "Handbags", "description": "Womens handbags"},
-        {"id": "AMIE_WOMENS_JEWELLERY", "title": "Jewellery", "description": "Womens jewellery"}
-      ]
-    },
-    {
-      "title": "KIDS WEAR",
-      "rows": [
-        {"id": "AMIE_KIDS_SETS", "title": "Sets and Tops", "description": "Kids sets"},
-        {"id": "AMIE_KIDS_TRACK", "title": "Track Bottoms", "description": "Kids track bottoms"},
-        {"id": "AMIE_KIDS_TROUSERS", "title": "Trousers", "description": "Kids trousers"},
-        {"id": "AMIE_KIDS_SHOES", "title": "Shoes", "description": "Kids shoes"}
+        { "id": "AMIE_MENS", "title": "MENS WEAR", "description": "Shop mens wear" },
+        { "id": "AMIE_WOMENS", "title": "WOMENS WEAR", "description": "Shop womens wear" },
+        { "id": "AMIE_KIDS", "title": "KIDS WEAR", "description": "Shop kids wear" }
       ]
     }
   ],
+  "amie_sub_sections": {
+    "AMIE_MENS": [
+      {
+        "title": "MENS WEAR",
+        "rows": [
+          { "id": "AMIE_MENS_SHOES", "title": "Shoes", "description": "Mens shoes" },
+          { "id": "AMIE_MENS_TRACK", "title": "Track Bottoms", "description": "Mens track bottoms" },
+          { "id": "AMIE_MENS_TROUSERS", "title": "Trousers", "description": "Mens trousers" },
+          { "id": "AMIE_MENS_JEWELLERY", "title": "Jewellery", "description": "Mens jewellery" }
+        ]
+      }
+    ],
+    "AMIE_WOMENS": [
+      {
+        "title": "WOMENS WEAR",
+        "rows": [
+          { "id": "AMIE_WOMENS_DRESSES", "title": "Dresses", "description": "Womens dresses" },
+          { "id": "AMIE_WOMENS_TRACK", "title": "Track Bottoms", "description": "Womens track bottoms" },
+          { "id": "AMIE_WOMENS_TROUSERS", "title": "Trousers", "description": "Womens trousers" },
+          { "id": "AMIE_WOMENS_SHOES", "title": "Shoes", "description": "Womens shoes and heels" },
+          { "id": "AMIE_WOMENS_BAGS", "title": "Handbags", "description": "Womens handbags" },
+          { "id": "AMIE_WOMENS_JEWELLERY", "title": "Jewellery", "description": "Womens jewellery" }
+        ]
+      }
+    ],
+    "AMIE_KIDS": [
+      {
+        "title": "KIDS WEAR",
+        "rows": [
+          { "id": "AMIE_KIDS_SETS", "title": "Sets and Tops", "description": "Kids sets" },
+          { "id": "AMIE_KIDS_TRACK", "title": "Track Bottoms", "description": "Kids track bottoms" },
+          { "id": "AMIE_KIDS_TROUSERS", "title": "Trousers", "description": "Kids trousers" },
+          { "id": "AMIE_KIDS_SHOES", "title": "Shoes", "description": "Kids shoes" }
+        ]
+      }
+    ]
+  },
   "amie_items": {
     "AMIE_WOMENS_DRESSES": [
-      {"image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800", "caption": "Black Elegance Dress - R499 - Sizes S-XL - Reply ADD BLACK DRESS"},
-      {"image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800", "caption": "White Angel Dress - R450 - Sizes M-XXL - Reply ADD WHITE DRESS"}
+      { "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800", "caption": "Black Elegance Dress - R499 - Sizes S-XL - Reply ADD BLACK DRESS" },
+      { "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800", "caption": "White Angel Dress - R450 - Sizes M-XXL - Reply ADD WHITE DRESS" }
     ],
     "AMIE_MENS_SHOES": [
-      {"image": "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=800", "caption": "Black Leather Shoes - R499 - Reply ADD BLACK SHOES"}
+      { "image": "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=800", "caption": "Black Leather Shoes - R499 - Reply ADD BLACK SHOES" }
     ],
     "AMIE_WOMENS_SHOES": [
-      {"image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800", "caption": "Black Classy Heels - R399 - Sizes 3-8 - Reply ADD HEELS"}
+      { "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800", "caption": "Black Classy Heels - R399 - Sizes 3-8 - Reply ADD HEELS" }
     ],
     "AMIE_MENS_TRACK": [
-      {"image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=800", "caption": "Mens Track Bottoms - R299 - Reply ADD TRACK"}
+      { "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=800", "caption": "Mens Track Bottoms - R299 - Reply ADD TRACK" }
     ],
     "AMIE_WOMENS_BAGS": [
-      {"image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800", "caption": "Luxury Handbag - R349 - Reply ADD BAG"}
+      { "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800", "caption": "Luxury Handbag - R349 - Reply ADD BAG" }
     ],
     "AMIE_WOMENS_JEWELLERY": [
-      {"image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800", "caption": "Gold Necklace Set - R199 - Reply ADD NECKLACE"}
+      { "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800", "caption": "Gold Necklace Set - R199 - Reply ADD NECKLACE" }
     ]
   },
   "menu_full_text": "Welcome to CodeNiNE! Built to Complete / Style - 1 Website Packages - 2 Bot Packages - 3 E-Commerce Packages - 4 Custom Trading Bots - 5 Wally Orders WhatsApp Shop - 6 Talk to Founder Walter - 7 Full CodeNiNE Catalog - Reply with number (1-7) or type MENU",
@@ -102,43 +118,43 @@
   },
   "packages": {
     "1": [
-      {"image": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800", "caption": "Basic Website - R1,500 - 1-page website + WhatsApp button + Gallery - Reply ORDER 1A"},
-      {"image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800", "caption": "Standard Website - R2,500 MOST POPULAR - E-commerce + Cart + Pay + 5 pages - Reply ORDER 1B"},
-      {"image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800", "caption": "Fleet Website - R6,500 - Full company site + Fleet management - Reply ORDER 1C"}
+      { "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800", "caption": "Basic Website - R1,500 - 1-page website + WhatsApp button + Gallery - Reply ORDER 1A" },
+      { "image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800", "caption": "Standard Website - R2,500 MOST POPULAR - E-commerce + Cart + Pay + 5 pages - Reply ORDER 1B" },
+      { "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800", "caption": "Fleet Website - R6,500 - Full company site + Fleet management - Reply ORDER 1C" }
     ],
     "2": [
-      {"image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800", "caption": "Auto Reply Bot - R1,500 - Answers customers 24/7 on WhatsApp - Reply ORDER 2A"},
-      {"image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800", "caption": "AI Business Bot - R2,800 MOST POPULAR - Smart AI, menu, catalogue, orders - Reply ORDER 2B"},
-      {"image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800", "caption": "Pro Bot - R5,000 - Trading Bot / Advanced automation - Reply ORDER 2C"}
+      { "image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800", "caption": "Auto Reply Bot - R1,500 - Answers customers 24/7 on WhatsApp - Reply ORDER 2A" },
+      { "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800", "caption": "AI Business Bot - R2,800 MOST POPULAR - Smart AI, menu, catalogue, orders - Reply ORDER 2B" },
+      { "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800", "caption": "Pro Bot - R5,000 - Trading Bot / Advanced automation - Reply ORDER 2C" }
     ],
     "3": [
-      {"image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800", "caption": "Basic Shop - R2,500 - Products + Cart + WhatsApp Order - Reply ORDER 3A"},
-      {"image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800", "caption": "Pro Shop - R4,500 - Payment Gateway + Inventory - Reply ORDER 3B"},
-      {"image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800", "caption": "Fleet Shop - R6,500 - Full management system - Reply ORDER 3C"}
+      { "image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800", "caption": "Basic Shop - R2,500 - Products + Cart + WhatsApp Order - Reply ORDER 3A" },
+      { "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800", "caption": "Pro Shop - R4,500 - Payment Gateway + Inventory - Reply ORDER 3B" },
+      { "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800", "caption": "Fleet Shop - R6,500 - Full management system - Reply ORDER 3C" }
     ],
     "5": [
-      {"image": "https://codenine-website-o06t.onrender.com/images/individual.jpeg", "caption": "Wally Orders - Individual Shop - R999 - Your own WhatsApp Shop, catalogue, orders - Reply ORDER 5A"},
-      {"image": "https://codenine-website-o06t.onrender.com/images/mall.listing.jpeg", "caption": "Wally Orders - Mall Listing - R499 - Your shop inside Wally Orders Mall - Reply ORDER 5B"},
-      {"image": "https://codenine-website-o06t.onrender.com/images/combo.jpeg", "caption": "Wally Orders - Combo - R1,299 BEST VALUE - Individual + Mall, both - Reply ORDER 5C"}
+      { "image": "https://codenine-website-o06t.onrender.com/images/individual.jpeg", "caption": "Wally Orders - Individual Shop - R999 - Your own WhatsApp Shop, catalogue, orders - Reply ORDER 5A" },
+      { "image": "https://codenine-website-o06t.onrender.com/images/mall.listing.jpeg", "caption": "Wally Orders - Mall Listing - R499 - Your shop inside Wally Orders Mall - Reply ORDER 5B" },
+      { "image": "https://codenine-website-o06t.onrender.com/images/combo.jpeg", "caption": "Wally Orders - Combo - R1,299 BEST VALUE - Individual + Mall, both - Reply ORDER 5C" }
     ]
   },
   "demo_items": {
     "DEMO_BURGERS": [
-      {"image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", "caption": "Beef Burger - R85 - Juicy beef, cheese, chips - Reply ADD BEEF"},
-      {"image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800", "caption": "Chicken Burger - R75 - Grilled chicken, mayo - Reply ADD CHICKEN"},
-      {"image": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800", "caption": "Cheese Burger - R95 - Double cheese, sauce - Reply ADD CHEESE"}
+      { "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", "caption": "Beef Burger - R85 - Juicy beef, cheese, chips - Reply ADD BEEF" },
+      { "image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800", "caption": "Chicken Burger - R75 - Grilled chicken, mayo - Reply ADD CHICKEN" },
+      { "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800", "caption": "Cheese Burger - R95 - Double cheese, sauce - Reply ADD CHEESE" }
     ],
     "DEMO_PIZZAS": [
-      {"image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800", "caption": "Margherita - R110 - Cheese, tomato - Reply ADD MARGHERITA"},
-      {"image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800", "caption": "Chicken Mayo - R130 - Chicken, mayo, cheese - Reply ADD CHICKEN MAYO"}
+      { "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800", "caption": "Margherita - R110 - Cheese, tomato - Reply ADD MARGHERITA" },
+      { "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800", "caption": "Chicken Mayo - R130 - Chicken, mayo, cheese - Reply ADD CHICKEN MAYO" }
     ],
     "DEMO_DRINKS": [
-      {"image": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800", "caption": "Coke - R25 - Cold 330ml - Reply ADD COKE"},
-      {"image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800", "caption": "Juice - R30 - Orange / Apple - Reply ADD JUICE"}
+      { "image": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800", "caption": "Coke - R25 - Cold 330ml - Reply ADD COKE" },
+      { "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800", "caption": "Juice - R30 - Orange / Apple - Reply ADD JUICE" }
     ],
     "DEMO_DESSERTS": [
-      {"image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800", "caption": "Ice Cream - R40 - Vanilla / Chocolate - Reply ADD ICE CREAM"},
-      {"image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800", "caption": "Malva Pudding - R50 - With custard - Reply ADD MALVA"}
+      { "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800", "caption": "Ice Cream - R40 - Vanilla / Chocolate - Reply ADD ICE CREAM" },
+      { "image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800", "caption": "Malva Pudding - R50 - With custard - Reply ADD MALVA" }
     ]
   }
 }
