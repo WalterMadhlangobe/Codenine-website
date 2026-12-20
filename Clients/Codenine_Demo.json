@@ -5,6 +5,7 @@
   "welcome_message": "👋 Welcome to CodeNiNE!\nBuilt to Complete / Style\n\nWhat do you need?",
   "buttons": [
     {"id": "VIEW_MENU", "title": "View Menu"},
+    {"id": "AMIE_RELIE", "title": "Amie.Relie"},
     {"id": "DEMO_SHOP", "title": "Demo Shop"},
     {"id": "ABOUT", "title": "About"}
   ],
@@ -36,6 +37,50 @@
       ]
     }
   ],
+  "amie_shop_text": "👑 Welcome to Amie.Relie Classic Boutique Paradise ✨\n\nClassic Elegance | Quality Fashion\n\nWhat are you shopping for today?",
+  "amie_shop_sections": [
+    {
+      "title": "👨 MENS WEAR",
+      "rows": [
+        {"id": "AMIE_MENS_SHOES", "title": "Shoes", "description": "Mens shoes"},
+        {"id": "AMIE_MENS_TRACK", "title": "Track Bottoms", "description": "Mens track bottoms"},
+        {"id": "AMIE_MENS_TROUSERS", "title": "Trousers", "description": "Mens trousers"},
+        {"id": "AMIE_MENS_JEWELLERY", "title": "Jewellery", "description": "Mens jewellery"}
+      ]
+    },
+    {
+      "title": "👩 WOMENS WEAR",
+      "rows": [
+        {"id": "AMIE_WOMENS_DRESSES", "title": "Dresses", "description": "Womens dresses"},
+        {"id": "AMIE_WOMENS_TRACK", "title": "Track Bottoms", "description": "Womens track bottoms"},
+        {"id": "AMIE_WOMENS_TROUSERS", "title": "Trousers", "description": "Womens trousers"},
+        {"id": "AMIE_WOMENS_SHOES", "title": "Shoes", "description": "Womens shoes & heels"},
+        {"id": "AMIE_WOMENS_BAGS", "title": "Handbags", "description": "Womens handbags"},
+        {"id": "AMIE_WOMENS_JEWELLERY", "title": "Jewellery", "description": "Womens jewellery"}
+      ]
+    },
+    {
+      "title": "🧒 KIDS WEAR",
+      "rows": [
+        {"id": "AMIE_KIDS_SETS", "title": "Sets & Tops", "description": "Kids sets"},
+        {"id": "AMIE_KIDS_TRACK", "title": "Track Bottoms", "description": "Kids track bottoms"},
+        {"id": "AMIE_KIDS_TROUSERS", "title": "Trousers", "description": "Kids trousers"},
+        {"id": "AMIE_KIDS_SHOES", "title": "Shoes", "description": "Kids shoes"}
+      ]
+    }
+  ],
+  "amie_items": {
+    "AMIE_WOMENS_DRESSES": [
+      {"image": "https://your-link/dress1.jpg", "caption": "👗 Black Elegance Dress - R499\nSizes S-XL"},
+      {"image": "https://your-link/dress2.jpg", "caption": "👗 White Angel Dress - R450\nSizes M-XXL"}
+    ],
+    "AMIE_MENS_SHOES": [
+      {"image": "https://your-link/shoe1.jpg", "caption": "👟 Black Leather Shoes - R499"}
+    ],
+    "AMIE_WOMENS_SHOES": [
+      {"image": "https://your-link/heel1.jpg", "caption": "👠 Black Classy Heels - R399\nSizes 3-8"}
+    ]
+  },
   "menu_full_text": "👋 Welcome to CodeNiNE! Built to Complete / Style\n1️⃣ Website Packages\n2️⃣ Bot Packages\n3️⃣ E-Commerce Packages\n4️⃣ Custom Trading Bots\n5️⃣ Wally Orders WhatsApp Shop\n6️⃣ Talk to Founder Walter\n7️⃣ Full CodeNiNE Catalog\nReply with number (1-7) or type MENU",
   "replies": {
     "1": "🌐 *WEBSITE CATALOG: Scroll to see packages 👇*\n\nSTARTER R1,500 - Gallery + Whatsapp button\nSTANDARD R2,500 - MOST POPULAR - E-commerce + Cart + Pay\nFLEET R6,500 - Full company site + Fleet management\n\nADD: Logo R750, Domain R500/yr, Hosting R300/yr\n\nType MENU",
@@ -53,38 +98,4 @@
       {"image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800", "caption": "🌐 *Fleet Website - R6,500*\nFull company site + Fleet management\n\nTap to order: Reply ORDER 1C"}
     ],
     "2": [
-      {"image": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800", "caption": "🤖 *Auto Reply Bot - R1,500*\nAnswers customers 24/7 on WhatsApp\n\nReply ORDER 2A"},
-      {"image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800", "caption": "🤖 *AI Business Bot - R2,800* ⭐ MOST POPULAR\nSmart AI, menu, catalogue, orders\n\nReply ORDER 2B"},
-      {"image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800", "caption": "🤖 *Pro Bot - R5,000*\nTrading Bot / Advanced automation\n\nReply ORDER 2C"}
-    ],
-    "3": [
-      {"image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800", "caption": "🛒 *Basic Shop - R2,500*\nProducts + Cart + WhatsApp Order\n\nReply ORDER 3A"},
-      {"image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800", "caption": "🛒 *Pro Shop - R4,500*\nPayment Gateway + Inventory\n\nReply ORDER 3B"},
-      {"image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800", "caption": "🛒 *Fleet Shop - R6,500*\nFull management system\n\nReply ORDER 3C"}
-    ],
-    "5": [
-      {"image": "https://codenine-website-o06t.onrender.com/images/individual.jpeg", "caption": "🟢 *Wally Orders - Individual Shop - R999*\nYour own WhatsApp Shop, catalogue, orders\n\nReply ORDER 5A"},
-      {"image": "https://codenine-website-o06t.onrender.com/images/mall.listing.jpeg", "caption": "🟢 *Wally Orders - Mall Listing - R499*\nYour shop inside Wally Orders Mall\n\nReply ORDER 5B"},
-      {"image": "https://codenine-website-o06t.onrender.com/images/combo.jpeg", "caption": "🟢 *Wally Orders - Combo - R1,299* ⭐ BEST VALUE\nIndividual + Mall, both\n\nReply ORDER 5C"}
-    ]
-  },
-  "demo_items": {
-    "DEMO_BURGERS": [
-      {"image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", "caption": "🍔 *Beef Burger - R85*\nJuicy beef, cheese, chips\n\nReply: ADD BEEF"},
-      {"image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800", "caption": "🍔 *Chicken Burger - R75*\nGrilled chicken, mayo\n\nReply: ADD CHICKEN"},
-      {"image": "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800", "caption": "🍔 *Cheese Burger - R95*\nDouble cheese, sauce\n\nReply: ADD CHEESE"}
-    ],
-    "DEMO_PIZZAS": [
-      {"image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800", "caption": "🍕 *Margherita - R110*\nCheese, tomato\n\nReply: ADD MARGHERITA"},
-      {"image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800", "caption": "🍕 *Chicken Mayo - R130*\nChicken, mayo, cheese\n\nReply: ADD CHICKEN MAYO"}
-    ],
-    "DEMO_DRINKS": [
-      {"image": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=800", "caption": "🥤 *Coke - R25*\nCold 330ml\n\nReply: ADD COKE"},
-      {"image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800", "caption": "🥤 *Juice - R30*\nOrange / Apple\n\nReply: ADD JUICE"}
-    ],
-    "DEMO_DESSERTS": [
-      {"image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800", "caption": "🍰 *Ice Cream - R40*\nVanilla / Chocolate\n\nReply: ADD ICE CREAM"},
-      {"image": "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800", "caption": "🍰 *Malva Pudding - R50*\nWith custard\n\nReply: ADD MALVA"}
-    ]
-  }
-}
+      {"image": "https://images.unsplash.com/photo-153174679073,
